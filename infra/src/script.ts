@@ -1,5 +1,6 @@
 const CORRECT_USERNAME = "admin@example.com";
 const CORRECT_PASSWORD = "CristianoRonaldo7";
+const SAVED_EMAIL_KEY = "savedEmail";
 
 function OnMaxButtonClick() {
   alert("Кнопка MAX нажата!");
@@ -21,17 +22,34 @@ if (buttonGosuslugi) {
 }
 
 const mainForm = document.querySelector<HTMLFormElement>(".formEmail");
+
 if (mainForm) {
+  const emailInput = mainForm.elements.namedItem("email") as HTMLInputElement;
+  const passwordInput = mainForm.elements.namedItem(
+    "password",
+  ) as HTMLInputElement;
+  const rememberInput = mainForm.elements.namedItem(
+    "remember",
+  ) as HTMLInputElement;
+
+  const savedEmail = localStorage.getItem(SAVED_EMAIL_KEY);
+
+  if (savedEmail) {
+    emailInput.value = savedEmail;
+    rememberInput.checked = true;
+  }
+
+  rememberInput.addEventListener("change", () => {
+    if (!rememberInput.checked) {
+      localStorage.removeItem(SAVED_EMAIL_KEY);
+    }
+  });
+
   mainForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const email =
-      (
-        mainForm.elements.namedItem("email") as HTMLInputElement | null
-      )?.value.trim() ?? "";
-    const password =
-      (mainForm.elements.namedItem("password") as HTMLInputElement | null)
-        ?.value ?? "";
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
 
     if (!email || !password) return;
 
@@ -42,10 +60,16 @@ if (mainForm) {
     } else if (!isCorrectData(email, password)) {
       showUserError("Ошибка! Введена неверная пара логин/пароль.");
     } else {
+      if (rememberInput.checked) {
+        localStorage.setItem(SAVED_EMAIL_KEY, email);
+      } else {
+        localStorage.removeItem(SAVED_EMAIL_KEY);
+      }
+
       alert("Данные верны! Доступ разрешен.");
     }
 
-    mainForm.reset();
+    passwordInput.value = "";
   });
 }
 
