@@ -45,7 +45,7 @@ export default defineConfig([
       "@stylistic/no-floating-decimal": "error",
       "@stylistic/no-tabs": "error",
       "@stylistic/no-whitespace-before-property": "error",
-      "@stylistic/quote-props": "error",
+      "@stylistic/quote-props": ["error", "as-needed"],
       "@stylistic/type-annotation-spacing": "error",
       "@stylistic/type-generic-spacing": "error",
       "@stylistic/type-named-tuple-spacing": "error",
