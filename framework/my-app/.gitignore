@@ -8,7 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
+# dist коммитится, потому что GitHub Pages отдаёт собранную форму из репозитория
 dist-ssr
 *.local
 

@@ -7,6 +7,8 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [react()],
 
+  base: "/WebDevCourseRIS25_1/framework/my-app/dist/",
+
   test: {
     environment: "jsdom",
 
