@@ -291,6 +291,7 @@
   0% {
     transform: translateY(0);
   }
+}
 
   100% {
     transform: translateY(calc(100vh + 1.5em));
