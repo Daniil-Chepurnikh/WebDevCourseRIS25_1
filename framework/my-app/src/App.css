@@ -169,6 +169,8 @@
 
 /* Переключатель снега */
 .snow-toggle {
+  --snow-control-size: 34px;
+
   display: flex;
   align-items: stretch;
   gap: 40px;
@@ -178,6 +180,7 @@
 
   &__label {
     padding-bottom: 10px;
+    font-weight: 700;
   }
 
   &__item {
@@ -187,34 +190,49 @@
     cursor: pointer;
   }
 
+  &__text {
+    font-weight: 700;
+    line-height: 1;
+  }
+
   &__text::before {
     content: "";
     position: absolute;
-    top: calc(50% - 12px);
+    top: 50%;
     left: 0;
-    width: 25px;
-    height: 25px;
-    border: 1px solid var(--main-text-color);
+    width: var(--snow-control-size);
+    height: var(--snow-control-size);
+    border: 2px solid var(--main-text-color);
     border-radius: 50%;
+    transform: translateY(-50%);
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
   }
+}
 
   &__control {
-    width: 25px;
-    height: 25px;
+    width: var(--snow-control-size);
+    height: var(--snow-control-size);
     margin-right: 15px;
     opacity: 0;
 
-    &:focus + .snow-toggle__text::before {
+    &:hover + .snow-toggle__text::before {
       border-color: var(--accent-color);
     }
 
+    &:focus-visible + .snow-toggle__text::before {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 4px rgb(15 66 122 / 25%);
+    }
+
     &:checked + .snow-toggle__text::before {
+      border-color: var(--accent-color);
       background: radial-gradient(
         circle,
-        #000 0%,
-        #000 40%,
-        transparent 50%,
-        transparent 100%
+        var(--accent-color) 0% 40%,
+        transparent 45%
       );
     }
   }
@@ -272,6 +290,7 @@
   0% {
     transform: translateY(0);
   }
+}
 
   100% {
     transform: translateY(calc(100vh + 1.5em));
