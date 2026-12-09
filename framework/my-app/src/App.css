@@ -1,3 +1,5 @@
+/* Стили приложения. Это обычный CSS: вложенные `&__x` здесь не работают. */
+
 /* Логотип */
 .header {
   display: flex;
@@ -9,10 +11,10 @@
   padding: 0;
   mix-blend-mode: multiply;
   transition: transform 0.3s ease;
+}
 
-  &:hover {
-    animation: pulse 1s infinite;
-  }
+#logo:hover {
+  animation: pulse 1s infinite;
 }
 
 /* Основная разметка */
@@ -59,20 +61,20 @@
   width: 100%;
   max-width: var(--max-field-width);
   margin-bottom: 1rem;
+}
 
-  &__label {
-    margin: 0.1vh 0;
-    font-size: 1rem;
-    font-weight: bold;
-    line-height: 1;
-  }
+.form-entry__label {
+  margin: 0.1vh 0;
+  font-size: 1rem;
+  font-weight: bold;
+  line-height: 1;
+}
 
-  input {
-    width: 100%;
-    border: 3px solid var(--accent-color);
-    border-radius: var(--radius-standard);
-    font: inherit;
-  }
+.form-entry input {
+  width: 100%;
+  border: 3px solid var(--accent-color);
+  border-radius: var(--radius-standard);
+  font: inherit;
 }
 
 .checkbox-entry {
@@ -82,20 +84,20 @@
   width: 100%;
   max-width: var(--max-field-width);
   margin-bottom: 1vh;
+}
 
-  input[type="checkbox"] {
-    width: 25px;
-    height: 25px;
-    margin: 0;
-    accent-color: var(--accent-color);
-  }
+.checkbox-entry input[type="checkbox"] {
+  width: 25px;
+  height: 25px;
+  margin: 0;
+  accent-color: var(--accent-color);
+}
 
-  &__label {
-    margin: 0.1vh 0;
-    font-size: 0.8rem;
-    font-weight: bold;
-    line-height: 1;
-  }
+.checkbox-entry__label {
+  margin: 0.1vh 0;
+  font-size: 0.8rem;
+  font-weight: bold;
+  line-height: 1;
 }
 
 .form-message {
@@ -107,14 +109,14 @@
   font-size: 0.6rem;
   font-weight: bold;
   font-style: italic;
+}
 
-  &--error {
-    color: var(--error-color);
-  }
+.form-message--error {
+  color: var(--error-color);
+}
 
-  &--success {
-    color: var(--success-color);
-  }
+.form-message--success {
+  color: var(--success-color);
 }
 
 /* Кнопки соцсетей */
@@ -124,35 +126,35 @@
   align-items: center;
   gap: 3vh;
   margin: 3vh 0;
+}
 
-  button {
-    background-color: var(--btn-social);
+.social button {
+  background-color: var(--btn-social);
+}
 
-    &:hover {
-      background-color: var(--btn-social-hover);
-    }
-  }
+.social button:hover {
+  background-color: var(--btn-social-hover);
+}
 
-  &__message {
-    min-height: 1.2em;
-    margin: 0;
-    font-size: 0.8rem;
-    font-style: italic;
-    color: var(--accent-color);
-  }
+.social__message {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--accent-color);
 }
 
 /* Подвал */
 .footer {
   font-size: 1rem;
   color: var(--accent-color);
+}
 
-  h2 {
-    margin-top: 0;
-    padding: 0 0 0 2vw;
-    font-size: 1.5rem;
-    font-weight: 400;
-  }
+.footer h2 {
+  margin-top: 0;
+  padding: 0 0 0 2vw;
+  font-size: 1.5rem;
+  font-weight: 400;
 }
 
 .contacts a {
@@ -177,65 +179,64 @@
   margin: 0;
   padding: 0;
   border: 0;
-
-  &__label {
-    padding-bottom: 10px;
-    font-weight: 700;
-  }
-
-  &__item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-  }
-
-  &__text {
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  &__text::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: var(--snow-control-size);
-    height: var(--snow-control-size);
-    border: 2px solid var(--main-text-color);
-    border-radius: 50%;
-    transform: translateY(-50%);
-    transition:
-      border-color 0.2s ease,
-      background-color 0.2s ease,
-      box-shadow 0.2s ease;
-  }
 }
 
-  &__control {
-    width: var(--snow-control-size);
-    height: var(--snow-control-size);
-    margin-right: 15px;
-    opacity: 0;
+.snow-toggle__label {
+  padding-bottom: 10px;
+  font-weight: 700;
+}
 
-    &:hover + .snow-toggle__text::before {
-      border-color: var(--accent-color);
-    }
+.snow-toggle__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
 
-    &:focus-visible + .snow-toggle__text::before {
-      border-color: var(--accent-color);
-      box-shadow: 0 0 0 4px rgb(15 66 122 / 25%);
-    }
+.snow-toggle__text {
+  font-weight: 700;
+  line-height: 1;
+}
 
-    &:checked + .snow-toggle__text::before {
-      border-color: var(--accent-color);
-      background: radial-gradient(
-        circle,
-        var(--accent-color) 0% 40%,
-        transparent 45%
-      );
-    }
-  }
+.snow-toggle__text::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--snow-control-size);
+  height: var(--snow-control-size);
+  border: 2px solid var(--main-text-color);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.snow-toggle__control {
+  width: var(--snow-control-size);
+  height: var(--snow-control-size);
+  margin-right: 15px;
+  opacity: 0;
+}
+
+.snow-toggle__control:hover + .snow-toggle__text::before {
+  border-color: var(--accent-color);
+}
+
+.snow-toggle__control:focus-visible + .snow-toggle__text::before {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgb(15 66 122 / 25%);
+}
+
+.snow-toggle__control:checked + .snow-toggle__text::before {
+  border-color: var(--accent-color);
+  background: radial-gradient(
+    circle,
+    var(--accent-color) 0% 40%,
+    transparent 45%
+  );
 }
 
 /* Снегопад */
@@ -246,21 +247,21 @@
   display: flex;
   justify-content: space-between;
   pointer-events: none;
+}
 
-  &--none .snow__flake {
-    animation: none;
-    opacity: 0;
-  }
+.snow--none .snow__flake {
+  animation: none;
+  opacity: 0;
+}
 
-  &__flake {
-    position: relative;
-    top: -1.5em;
-    color: var(--accent-color);
-    animation-name: snowfall;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-    will-change: transform;
-  }
+.snow__flake {
+  position: relative;
+  top: -1.5em;
+  color: var(--accent-color);
+  animation-name: snowfall;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
 }
 
 @keyframes fade-in-up {
@@ -290,7 +291,6 @@
   0% {
     transform: translateY(0);
   }
-}
 
   100% {
     transform: translateY(calc(100vh + 1.5em));
